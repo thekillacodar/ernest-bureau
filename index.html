@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ernest Bureau University</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: #fbbf24;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        .university-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .university-subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1e40af;
+            padding: 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        .nav-links li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            font-family: 'Arial', sans-serif;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            background: #fbbf24;
+            color: #1e3a8a;
+        }
+
+        /* Main Content */
+        main {
+            min-height: 70vh;
+            padding: 40px 0;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-title {
+            font-size: 36px;
+            color: #1e3a8a;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #fbbf24;
+            padding-bottom: 15px;
+        }
+
+        /* Home Page */
+        .hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.8), rgba(30, 58, 138, 0.8)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23e5e7eb" width="1200" height="600"/><path fill="%23d1d5db" d="M0 400h1200v200H0z"/><circle fill="%23fbbf24" cx="200" cy="150" r="50"/><rect fill="%231e3a8a" x="300" y="100" width="600" height="200" rx="10"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            margin: -40px 0 40px 0;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            font-family: 'Arial', sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .card p {
+            font-family: 'Arial', sans-serif;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Login Form */
+        .login-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #1e3a8a;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 5px;
+            font-size: 16px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+
+        .btn {
+            background: #1e3a8a;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Arial', sans-serif;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Results Table */
+        .student-info {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .student-info h3 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #1e3a8a;
+        }
+
+        .results-table {
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .results-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .results-table th {
+            background: #1e3a8a;
+            color: white;
+            font-weight: bold;
+        }
+
+        .results-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Map */
+        .map-container {
+            margin: 30px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .map-placeholder {
+            background: #e5e7eb;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-family: 'Arial', sans-serif;
+            font-size: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3a8a;
+            color: white;
+            padding: 40px 0 20px 0;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            color: #fbbf24;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #e5e7eb;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #fbbf24;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            background: #fbbf24;
+            color: #1e3a8a;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #374151;
+            color: #9ca3af;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .university-name {
+                font-size: 24px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .page-title {
+                font-size: 28px;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-table {
+                font-size: 14px;
+            }
+
+            .results-table th,
+            .results-table td {
+                padding: 10px 8px;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">EB</div>
+                    <div>
+                        <h1 class="university-name">Ernest Bureau University</h1>
+                        <p class="university-subtitle">Excellence in Education Since 1985</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPage('home')" class="nav-link active">Home</a></li>
+                    <li><a href="#" onclick="showPage('admissions')" class="nav-link">Admissions</a></li>
+                    <li><a href="#" onclick="showPage('programmes')" class="nav-link">Programmes</a></li>
+                    <li><a href="#" onclick="showPage('results')" class="nav-link">Results</a></li>
+                    <li><a href="#" onclick="showPage('about')" class="nav-link">About Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Home Page -->
+            <div id="home" class="page active">
+                <div class="hero">
+                    <h1>Welcome to Ernest Bureau University</h1>
+                    <p>Empowering minds, shaping futures, and building tomorrow's leaders through excellence in education, research, and innovation.</p>
+                </div>
+                
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>🎓 Academic Excellence</h3>
+                        <p>Our world-class faculty and cutting-edge curriculum ensure students receive the highest quality education across all disciplines.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🔬 Research Innovation</h3>
+                        <p>Leading groundbreaking research initiatives that contribute to global knowledge and solve real-world challenges.</p>
+                    </div>
+                    <div class="card">
+                        <h3>🌍 Global Community</h3>
+                        <p>Join a diverse community of students and scholars from around the world, fostering international collaboration and understanding.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admissions Page -->
+            <div id="admissions" class="page">
+                <h2 class="page-title">Admissions</h2>
+                
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>📚 Regular Admissions</h3>
+                        <p><strong>Application Period:</strong> January 15 - March 30</p>
+                        <p><strong>Semester Start:</strong> September</p>
+                        <p>Full-time undergraduate and postgraduate programs. Complete your application online with all required documents including transcripts, personal statement, and letters of recommendation.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>⏰ Part-Time Admissions</h3>
+                        <p><strong>Application Period:</strong> Rolling admissions</p>
+                        <p><strong>Flexible Start Dates:</strong> January, May, September</p>
+                        <p>Designed for working professionals. Evening and weekend classes available. Flexible scheduling to accommodate your career and personal commitments.</p>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>🎯 Postgraduate Admissions</h3>
+                        <p><strong>Application Period:</strong> October 1 - February 28</p>
+                        <p><strong>Semester Start:</strong> September</p>
+                        <p>Master's and PhD programs across various disciplines. Research opportunities available with renowned faculty members. Funding and scholarship options available.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Page -->
+            <div id="results" class="page">
+                <h2 class="page-title">Student Results Portal</h2>
+                
+                <div id="login-form" class="login-container">
+                    <h3 style="text-align: center; color: #1e3a8a; margin-bottom: 30px;">Student Login</h3>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="username">Username/Matric Number:</label>
+                            <input type="text" id="username" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-full">Login</button>
+                    </form>
+                </div>
+
+                <div id="student-results" class="hidden">
+                    <div class="student-info">
+                        <h3>Student Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Name:</span>
+                                <span>Ernest Aniemeka</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Matric Number:</span>
+                                <span>DE.2021/4315</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Department:</span>
+                                <span>Computer Science</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Faculty:</span>
+                                <span>Sciences</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Level:</span>
+                                <span>400</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">CGPA:</span>
+                                <span style="color: #059669; font-weight: bold;">4.12</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Current GPA:</span>
+                                <span style="color: #059669; font-weight: bold;">4.34</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Course Code</th>
+                                    <th>Course Title</th>
+                                    <th>Credit Units</th>
+                                    <th>Grade</th>
+                                    <th>Grade Points</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CMS 436</td>
+                                    <td>Modelling and Simulation</td>
+                                    <td>3</td>
+                                    <td>A</td>
+                                    <td>5.0</td>
+                                </tr>
+                                <tr>
+                                    <td>CMS 432</td>
+                                    <td>Software Engineering</td>
+                                    <td>3</td>
+                                    <td>A</td>
+                                    <td>5.0</td>
+                                </tr>
+                                <tr>
+                                    <td>CMS 434</td>
+                                    <td>Database Management Systems</td>
+                                    <td>3</td>
+                                    <td>A</td>
+                                    <td>5.0</td>
+                                </tr>
+                                <tr>
+                                    <td>CMS 438</td>
+                                    <td>Computer Networks</td>
+                                    <td>3</td>
+                                    <td>A</td>
+                                    <td>5.0</td>
+                                </tr>
+                                <tr>
+                                    <td>CMS 440</td>
+                                    <td>Artificial Intelligence</td>
+                                    <td>3</td>
+                                    <td>B+</td>
+                                    <td>4.0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button onclick="logout()" class="btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Programmes Page -->
+            <div id="programmes" class="page">
+                <h2 class="page-title">Academic Programmes</h2>
+                
+                <div class="cards-grid">
+                    <div class="card">
+                        <h3>🎓 Undergraduate Programmes</h3>
+                        <p><strong>Bachelor's Degrees (4 years)</strong></p>
+                        <ul style="margin-top: 15px; font-family: Arial, sans-serif; color: #666;">
+                            <li>Computer Science</li>
+                            <li>Business Administration</li>
+                            <li>Engineering (Civil, Electrical, Mechanical)</li>
+                            <li>Medicine and Surgery</li>
+                            <li>Law</li>
+                            <li>Economics</li>
+                            <li>Psychology</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>🎯 Postgraduate Programmes</h3>
+                        <p><strong>Master's & PhD Degrees</strong></p>
+                        <ul style="margin-top: 15px; font-family: Arial, sans-serif; color: #666;">
+                            <li>Master of Science (M.Sc.)</li>
+                            <li>Master of Business Administration (MBA)</li>
+                            <li>Master of Engineering (M.Eng.)</li>
+                            <li>Doctor of Philosophy (PhD)</li>
+                            <li>Master of Laws (LL.M.)</li>
+                            <li>Master of Public Health (MPH)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>💼 Professional Courses</h3>
+                        <p><strong>Certificate & Diploma Programs</strong></p>
+                        <ul style="margin-top: 15px; font-family: Arial, sans-serif; color: #666;">
+                            <li>Project Management</li>
+                            <li>Digital Marketing</li>
+                            <li>Data Analytics</li>
+                            <li>Cybersecurity</li>
+                            <li>Financial Management</li>
+                            <li>Leadership Development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Page -->
+            <div id="about" class="page">
+                <h2 class="page-title">About Ernest Bureau University</h2>
+                
+                <div class="card" style="margin-bottom: 30px;">
+                    <h3>🏛️ Our History</h3>
+                    <p>Founded in 1985, Ernest Bureau University has been a beacon of academic excellence for nearly four decades. Named after the visionary educator Ernest Bureau, our institution was established with the mission to provide world-class education and foster innovation in research and learning.</p>
+                </div>
+
+                <div class="card" style="margin-bottom: 30px;">
+                    <h3>🌟 Our Mission</h3>
+                    <p>To empower students with knowledge, skills, and values necessary to become leaders and innovators in their chosen fields, while contributing positively to society through cutting-edge research and community engagement.</p>
+                </div>
+
+                <div class="card" style="margin-bottom: 30px;">
+                    <h3>📍 Location & Campus</h3>
+                    <p>Located in the heart of the academic district, our beautiful 200-acre campus features state-of-the-art facilities, modern laboratories, extensive libraries, and comfortable residential accommodations. The campus provides an ideal environment for learning, research, and personal growth.</p>
+                </div>
+
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        🗺️ Ernest Bureau University Campus Map<br>
+                        <small style="margin-top: 10px; display: block;">123 University Avenue, Academic District</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Contact Information</h4>
+                    <p>📍 123 University Avenue<br>Academic District, State 12345</p>
+                    <p>📞 +1 (555) 123-4567</p>
+                    <p>✉️ info@ernestbureau.edu</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <p><a href="#" onclick="showPage('admissions')">Admissions</a></p>
+                    <p><a href="#" onclick="showPage('programmes')">Programmes</a></p>
+                    <p><a href="#" onclick="showPage('results')">Student Portal</a></p>
+                    <p><a href="#" onclick="showPage('about')">About Us</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <p>Stay connected with Ernest Bureau University</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">f</a>
+                        <a href="#" title="Twitter">t</a>
+                        <a href="#" title="LinkedIn">in</a>
+                        <a href="#" title="Instagram">ig</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Ernest Bureau University. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Reset results page if navigating away
+            if (pageId !== 'results') {
+                logout();
+            }
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple authentication check
+            if ((username === 'ERNEST ANIEMEKA' || username === 'DE.2021/4315') && password === '12356789') {
+                document.getElementById('login-form').classList.add('hidden');
+                document.getElementById('student-results').classList.remove('hidden');
+            } else {
+                alert('Invalid username or password. Please try again.');
+            }
+        }
+
+        function logout() {
+            document.getElementById('login-form').classList.remove('hidden');
+            document.getElementById('student-results').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'975e9ef5b7d13698',t:'MTc1NjMyOTcxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
